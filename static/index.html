@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Helpdesk - Chamados de TI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Helpdesk inicio">
+        <span class="brand-mark">H</span>
+        <span>Helpdesk</span>
+      </a>
+
+      <div class="sidebar-footer">
+        <div class="language-switch" aria-label="Selecionar idioma">
+          <button type="button" class="language-button active" data-lang="pt">PT</button>
+          <button type="button" class="language-button" data-lang="en">EN</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" data-i18n="workspace">Central de suporte</p>
+          <h1 data-i18n="pageTitle">Chamados de TI</h1>
+        </div>
+        <button class="primary-button" id="openTicketModal" type="button">
+          <span aria-hidden="true">+</span>
+          <span data-i18n="newTicket">Novo chamado</span>
+        </button>
+      </header>
+
+      <section class="stats" aria-label="Resumo dos chamados">
+        <article class="stat-card">
+          <div class="stat-icon blue" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Zm-9 5H7v-1h4v1Zm6 0h-4v-1h4v1Z"/></svg>
+          </div>
+          <div>
+            <p data-i18n="total">Total</p>
+            <strong id="totalCount">0</strong>
+          </div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon amber" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 11h-5v-2h3V6h2v7Z"/></svg>
+          </div>
+          <div>
+            <p data-i18n="open">Abertos</p>
+            <strong id="openCount">0</strong>
+          </div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon green" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm5 8-6 6-4-4 1.4-1.4 2.6 2.6 4.6-4.6L17 10Z"/></svg>
+          </div>
+          <div>
+            <p data-i18n="resolved">Resolvidos</p>
+            <strong id="resolvedCount">0</strong>
+          </div>
+        </article>
+      </section>
+
+      <section class="ticket-panel">
+        <div class="panel-header">
+          <div>
+            <h2 data-i18n="recentTickets">Chamados recentes</h2>
+            <p data-i18n="recentSubtitle">Acompanhe as solicitacoes da equipe</p>
+          </div>
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 20-4.4-4.4a7 7 0 1 0-1 1L20 21l1-1ZM5 11a6 6 0 1 1 12 0 6 6 0 0 1-12 0Z"/></svg>
+            <input id="ticketSearch" type="search" data-i18n-placeholder="search" placeholder="Buscar chamados" />
+          </label>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="ticket">Chamado</th>
+                <th data-i18n="requester">Solicitante</th>
+                <th data-i18n="priority">Prioridade</th>
+                <th data-i18n="status">Status</th>
+                <th><span class="sr-only" data-i18n="actions">Acoes</span></th>
+              </tr>
+            </thead>
+            <tbody id="ticketRows"></tbody>
+          </table>
+          <div class="empty-state" id="emptyState" hidden>
+            <div class="empty-icon">H</div>
+            <h3 data-i18n="noTickets">Nenhum chamado encontrado</h3>
+            <p data-i18n="noTicketsHint">Crie um novo chamado para comecar.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="ticketModal">
+      <form id="ticketForm">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow" data-i18n="newRequest">Nova solicitacao</p>
+            <h2 data-i18n="createTicket">Criar chamado</h2>
+          </div>
+          <button class="icon-button" id="closeTicketModal" type="button" aria-label="Fechar">×</button>
+        </div>
+        <div class="form-grid">
+          <label>
+            <span data-i18n="requester">Solicitante</span>
+            <input name="solicitante" required maxlength="60" data-i18n-placeholder="requesterPlaceholder" placeholder="Nome do solicitante" />
+          </label>
+          <label>
+            <span data-i18n="priority">Prioridade</span>
+            <select name="prioridade" required>
+              <option value="Baixa" data-i18n="low">Baixa</option>
+              <option value="Media" data-i18n="medium">Media</option>
+              <option value="Alta" data-i18n="high">Alta</option>
+              <option value="Urgente" data-i18n="urgent">Urgente</option>
+            </select>
+          </label>
+          <label class="full">
+            <span data-i18n="title">Titulo</span>
+            <input name="titulo" required maxlength="150" data-i18n-placeholder="titlePlaceholder" placeholder="Resumo do problema" />
+          </label>
+          <label class="full">
+            <span data-i18n="description">Descricao</span>
+            <textarea name="descricao" required rows="4" data-i18n-placeholder="descriptionPlaceholder" placeholder="Descreva o problema em detalhes"></textarea>
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button class="secondary-button" id="cancelTicket" type="button" data-i18n="cancel">Cancelar</button>
+          <button class="primary-button" type="submit" data-i18n="create">Criar chamado</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
